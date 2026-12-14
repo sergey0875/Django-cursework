@@ -1,0 +1,75 @@
+{% extends 'mailinglist/base.html' %}
+
+{% block title %}Главная — Сервис рассылок{% endblock %}
+
+{% block content %}
+<div class="p-4 mb-4 bg-body-tertiary rounded-3 border">
+    <h1 class="display-6 fw-bold">Панель управления рассылками</h1>
+    <p class="col-md-8 fs-5 text-muted">Актуальная статистика по вашим кампаниям и базе клиентов.</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card text-center shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title text-muted">Всего рассылок</h5>
+                <p class="display-4 fw-bold text-primary my-3">{{ total_mailings }}</p>
+                <a href="{% url 'mailinglist:mailinglist_list' %}" class="btn btn-outline-primary btn-sm">Перейти к рассылкам</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title text-muted">Активные рассылки</h5>
+                <p class="display-4 fw-bold text-success my-3">{{ active_mailings }}</p>
+                <span class="badge bg-success">Статус: Запущена</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title text-muted">Уникальных получателей</h5>
+                <p class="display-4 fw-bold text-dark my-3">{{ unique_recipients }}</p>
+                <a href="{% url 'mailinglist:recipient_list' %}" class="btn btn-outline-secondary btn-sm">База клиентов</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if user.is_authenticated %}
+<hr class="my-5">
+<h2 class="h4 mb-4">Отчёт по вашим рассылкам</h2>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card text-center shadow-sm h-100 border-success">
+            <div class="card-body">
+                <h5 class="card-title text-muted">Успешные попытки</h5>
+                <p class="display-4 fw-bold text-success my-3">{{ user_successful_attempts|default:0 }}</p>
+                <a href="{% url 'mailinglist:attempt_list' %}" class="btn btn-outline-success btn-sm">Журнал попыток</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center shadow-sm h-100 border-danger">
+            <div class="card-body">
+                <h5 class="card-title text-muted">Неуспешные попытки</h5>
+                <p class="display-4 fw-bold text-danger my-3">{{ user_failed_attempts|default:0 }}</p>
+                <span class="badge bg-danger">Ошибки отправки</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center shadow-sm h-100 border-primary">
+            <div class="card-body">
+                <h5 class="card-title text-muted">Отправлено сообщений</h5>
+                <p class="display-4 fw-bold text-primary my-3">{{ user_sent_messages|default:0 }}</p>
+                <span class="badge bg-primary">Доставлено клиентам</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'mailinglist/base.html' %}
+
+{% block title %}Детали рассылки #{{ object.pk }}{% endblock %}
+
+{% block content %}
+{% if messages %}
+    {% for msg in messages %}
+        <div class="alert alert-{{ msg.tags|default:'info' }} alert-dismissible fade show" role="alert">
+            {{ msg }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+{% endif %}
+
+<div class="card shadow-sm">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h4 class="mb-0">Рассылка #{{ object.pk }}</h4>
+        <span class="badge bg-primary fs-6">{{ object.status }}</span>
+    </div>
+    <div class="card-body">
+        <p><strong>Сообщение:</strong> {{ object.message.subject }}</p>
+        <p><strong>Начало отправки:</strong> {{ object.start_time|date:"d.m.Y H:i" }}</p>
+        <p><strong>Окончание отправки:</strong> {{ object.end_time|date:"d.m.Y H:i" }}</p>
+        <p><strong>Получателей:</strong> {{ object.recipients.count }}</p>
+
+        <div class="d-flex gap-2 mt-4">
+            <form action="{% url 'mailinglist:mailinglist_start' object.pk %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-success">Запустить рассылку сейчас</button>
+            </form>
+            <a href="{% url 'mailinglist:mailinglist_list' %}" class="btn btn-secondary">К списку</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
