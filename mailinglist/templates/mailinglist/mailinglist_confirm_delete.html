@@ -1,0 +1,29 @@
+{% extends 'mailinglist/base.html' %}
+
+{% block title %}Удаление рассылки{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-danger shadow-sm">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0">Удаление рассылки</h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">
+                    Вы действительно хотите удалить рассылку <strong>«{{ object }}»</strong>?
+                </p>
+                <p class="text-muted small">Это действие невозможно отменить.</p>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-flex justify-content-between mt-4">
+                        <a href="{% url 'mailinglist:mailinglist_list' %}" class="btn btn-secondary">Отмена</a>
+                        <button type="submit" class="btn btn-danger">Да, удалить</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'mailinglist/base.html' %}
+
+{% block title %}Список сообщений{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Сообщения для рассылок</h2>
+    <a href="{% url 'mailinglist:message' %}" class="btn btn-primary">+ Создать сообщение</a>
+</div>
+
+{% if object_list %}
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Тема письма</th>
+                    <th>Текст сообщения</th>
+                    <th class="text-end">Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for message in object_list %}
+                <tr>
+                    <td><strong>{{ message.subject }}</strong></td>
+                    <td>{{ message.body|truncatechars:80 }}</td>
+                    <td class="text-end">
+                        <a href="{% url 'mailinglist:message_detail' message.pk %}" class="btn btn-sm btn-outline-info">Просмотр</a>
+                        <a href="{% url 'mailinglist:message_update' message.pk %}" class="btn btn-sm btn-outline-warning">Редактировать</a>
+                        <a href="{% url 'mailinglist:message_delete' message.pk %}" class="btn btn-sm btn-outline-danger">Удалить</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="alert alert-info" role="alert">
+        Сообщений пока нет. <a href="{% url 'mailinglist:message' %}" class="alert-link">Создайте первое сообщение</a>.
+    </div>
+{% endif %}
+{% endblock %}

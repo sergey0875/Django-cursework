@@ -1,0 +1,45 @@
+{% extends 'mailinglist/base.html' %}
+
+{% block title %}Список получателей рассылки{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Получатели рассылки</h2>
+    <a href="{% url 'mailinglist:recipient' %}" class="btn btn-primary">+ Добавить получателя</a>
+</div>
+
+{% if object_list %}
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Email</th>
+                    <th>ФИО / Имя</th>
+                    <th>Комментарий</th>
+                    <th class="text-end">Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for recipient in object_list %}
+                <tr>
+                    <td>{{ recipient.email }}</td>
+                    <td>{{ recipient.full_name }}</td>
+                    <td>{{ recipient.comment|default:"—" }}</td>
+                    <td class="text-end">
+                        <a href="{% url 'mailinglist:recipient_detail' recipient.pk %}" class="btn btn-sm btn-outline-info">Просмотр</a>
+                        {% if recipient.owner == request.user %}
+                            <a href="{% url 'mailinglist:recipient_update' recipient.pk %}" class="btn btn-sm btn-outline-primary">Редактировать</a>
+                            <a href="{% url 'mailinglist:recipient_delete' recipient.pk %}" class="btn btn-sm btn-outline-danger">Удалить</a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="alert alert-info" role="alert">
+        Список получателей пока пуст. <a href="{% url 'mailinglist:recipient' %}" class="alert-link">Добавьте первого клиента</a>.
+    </div>
+{% endif %}
+{% endblock %}

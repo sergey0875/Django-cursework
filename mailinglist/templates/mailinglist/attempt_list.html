@@ -1,0 +1,40 @@
+{% extends 'mailinglist/base.html' %}
+
+{% block title %}Попытки рассылок{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">История попыток рассылок</h2>
+
+{% if object_list %}
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Дата и время</th>
+                    <th>Рассылка</th>
+                    <th>Статус</th>
+                    <th>Ответ сервера</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for attempt in object_list %}
+                <tr>
+                    <td>{{ attempt.attempt_time|date:"d.m.Y H:i:s" }}</td>
+                    <td>#{{ attempt.mailing.pk }} ({{ attempt.mailing.message.subject }})</td>
+                    <td>
+                        {% if attempt.status == 'Успешно' %}
+                            <span class="badge bg-success">{{ attempt.status }}</span>
+                        {% else %}
+                            <span class="badge bg-danger">{{ attempt.status }}</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ attempt.server_response }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="alert alert-info">Попыток отправки еще не было.</div>
+{% endif %}
+{% endblock %}
